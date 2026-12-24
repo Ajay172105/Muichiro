@@ -1,0 +1,70 @@
+services:
+  - type: web
+    name: muichiro-allinone
+    plan: free
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    maxShutdownDelaySeconds: 120
+    envVars:
+      - key: PYTHONUNBUFFERED
+        value: "1"
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: RAM_LIMIT_MB
+        value: "512"
+      - key: RAM_WARN_MB
+        value: "360"
+      - key: RAM_CRITICAL_MB
+        value: "435"
+      - key: MAX_CONCURRENT_DOWNLOADS
+        value: "2"
+      - key: MAX_DOWNLOAD_MB
+        value: "80"
+      - key: GC_INTERVAL_SECONDS
+        value: "300"
+      - key: FFMPEG_THREADS
+        value: "1"
+      - key: STOCKFISH_HASH_MB
+        value: "8"
+      - key: STOCKFISH_THREADS
+        value: "1"
+      - key: MUSIC_TRACKER_INTERVAL
+        value: "5"
+      - key: MONITOR_MAX_ENTRIES
+        value: "1000"
+      # Optional Render free-tier keep-alive (like VishalMusic):
+      # set to your service URL (e.g. https://muichiro-allinone.onrender.com)
+      - key: KEEPALIVE_URL
+        sync: false
+      - key: KEEPALIVE_INTERVAL
+        value: "600"
+      - key: BOT_TOKEN
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: NEON_DATABASE_URL
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: API_KEY
+        sync: false
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: SESSION_STRING
+        sync: false
+      - key: WEBHOOK_URL
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: ANNIE_API_KEY
+        sync: false
+      - key: HEP_MUSIC_API_KEY
+        sync: false
+      - key: YOUTUBE_API_KEY
+        sync: false
+      - key: YTDLP_COOKIE_FILE
+        sync: false
